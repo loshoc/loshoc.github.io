@@ -7,7 +7,7 @@ import launchLamp from '../assets/launch-sticker-lamp.png';
 import launchRadio from '../assets/launch-sticker-radio.png';
 import launchHarman from '../assets/launch-sticker-harman.png';
 import hkOneLogo from '../assets/hk-one-logo.svg';
-import harmanKardonUpcomingCover from '../assets/harman-kardon-upcoming-cover.png';
+import harmanKardonLioraCover from '../assets/harman-kardon-liora.png';
 import toolsLogoOne from '../assets/tools-logo-one.png';
 import toolsLogoTwo from '../assets/tools-logo-two.png';
 import toolsLogoThree from '../assets/tools-logo-three.png';
@@ -19,7 +19,7 @@ const projects = [
   { id: 'design-to-code', eyebrow: 'Design System · 2024–2026', title: 'Design-to-Code System', phrase: 'Built to ship', descriptor: 'Design Engineering', art: 'system', tint: 'system', start: '#252222', end: '#5a5555' },
   { id: 'launches', eyebrow: 'NPI · 2022–2026', title: 'Selected Launches', phrase: 'Product in practice', descriptor: 'Audio · Lighting', art: 'launches', tint: 'launches', start: '#728d3d', end: '#93b65e' },
   { id: 'tools', eyebrow: 'Indie Dev · 2024–now', title: 'Tools & Community', phrase: 'Made for makers', descriptor: 'Tools · Open source', art: 'tools', tint: 'tools', start: '#ff704f', end: '#d88ddd' },
-  { id: 'hk-flagship', eyebrow: 'Flagship NPI · Upcoming', title: 'Coming Soon', phrase: 'Coming soon', descriptor: 'Coming soon', art: 'harman-kardon', tint: 'harman-kardon', start: '#eae2d2', end: '#d3a878' },
+  { id: 'hk-flagship', eyebrow: 'Flagship NPI · 2026', title: 'Harman Kardon Liora', phrase: '', descriptor: '', art: 'harman-kardon', tint: 'harman-kardon', start: '#eae2d2', end: '#d3a878' },
 ];
 
 const getOffset = (index, activeIndex, length) => {
@@ -42,7 +42,7 @@ const CoverArt = ({ kind }) => (
     {kind === 'platform' && <span className="logo-stack"><img className="logo-stack__logo logo-stack__logo--jbl" src={jblOneLogo} alt="" /><img className="logo-stack__logo logo-stack__logo--hk" src={hkOneLogo} alt="" /></span>}
     {kind === 'system' && <img className="cover-image" src={designSystemCover} alt="" />}
     {kind === 'launches' && <span className="launch-stickers"><img className="launch-sticker launch-sticker--headphones" src={launchHeadphones} alt="" /><img className="launch-sticker launch-sticker--speaker" src={launchSpeaker} alt="" /><img className="launch-sticker launch-sticker--lamp" src={launchLamp} alt="" /><img className="launch-sticker launch-sticker--radio" src={launchRadio} alt="" /><img className="launch-sticker launch-sticker--harman" src={launchHarman} alt="" /></span>}
-    {kind === 'harman-kardon' && <img className="cover-image" src={harmanKardonUpcomingCover} alt="" />}
+    {kind === 'harman-kardon' && <img className="cover-image" src={harmanKardonLioraCover} alt="" />}
     {kind === 'tools' && <span className="tools-stack"><img className="tools-logo tools-logo--one" src={toolsLogoOne} alt="" /><img className="tools-logo tools-logo--two" src={toolsLogoThree} alt="" /><img className="tools-logo tools-logo--three" src={toolsLogoTwo} alt="" /></span>}
     <span className="cover-sheen" />
   </span>
@@ -131,18 +131,18 @@ const HomePage = () => {
           const isActive = project.index === activeIndex;
           const isExiting = project.index === loopTransition?.exitingIndex;
           const isResetting = project.index === resettingIndex;
-          return <button className={`project-player project-player--${project.tint} depth-${depth} ${isActive ? 'is-active' : ''} ${isExiting ? 'is-exiting' : ''} ${isResetting ? 'is-resetting' : ''}`} key={project.id} style={{ '--offset': isExiting ? loopTransition.exitingOffset : project.offset, '--depth': depth, '--card-start': project.start, '--card-end': project.end }} type="button" aria-pressed={isActive} aria-label={`${project.title}: ${project.phrase}`} onClick={() => { if (isActive && project.id === 'pulse-6') return; activeIndexRef.current = project.index; setActiveIndex(project.index); }}>
+          return <button className={`project-player project-player--${project.tint} depth-${depth} ${isActive ? 'is-active' : ''} ${isExiting ? 'is-exiting' : ''} ${isResetting ? 'is-resetting' : ''}`} key={project.id} style={{ '--offset': isExiting ? loopTransition.exitingOffset : project.offset, '--depth': depth, '--card-start': project.start, '--card-end': project.end }} type="button" aria-pressed={isActive} aria-label={project.phrase ? `${project.title}: ${project.phrase}` : project.title} onClick={() => { if (isActive && project.id === 'pulse-6') return; activeIndexRef.current = project.index; setActiveIndex(project.index); }}>
             <svg className="border-beam" viewBox="0 0 294 78" preserveAspectRatio="none" aria-hidden="true"><rect className="border-beam__line" x="1" y="1" width="292" height="76" rx="25" pathLength="100" /></svg>
             <CoverArt kind={project.art} />
-            <span className="project-copy"><span className="project-eyebrow">{formatDotSeparated(project.eyebrow)}</span><span className="project-title">{project.title}</span><span className="project-phrase">{project.phrase}</span></span>
+            <span className="project-copy"><span className="project-eyebrow">{formatDotSeparated(project.eyebrow)}</span><span className="project-title">{project.title}</span>{project.phrase ? <span className="project-phrase">{project.phrase}</span> : null}</span>
           </button>;
         })}
         {enteringProject && <div className={`project-player project-player--${enteringProject.tint} depth-2 is-entering`} style={{ '--offset': loopTransition.enteringOffset, '--enter-offset': loopTransition.enterFromOffset, '--depth': 2, '--card-start': enteringProject.start, '--card-end': enteringProject.end }} aria-hidden="true">
           <CoverArt kind={enteringProject.art} />
-          <span className="project-copy"><span className="project-eyebrow">{formatDotSeparated(enteringProject.eyebrow)}</span><span className="project-title">{enteringProject.title}</span><span className="project-phrase">{enteringProject.phrase}</span></span>
+          <span className="project-copy"><span className="project-eyebrow">{formatDotSeparated(enteringProject.eyebrow)}</span><span className="project-title">{enteringProject.title}</span>{enteringProject.phrase ? <span className="project-phrase">{enteringProject.phrase}</span> : null}</span>
         </div>}
       </section>
-      <p className="project-descriptor" key={activeProject.id}>{formatDotSeparated(activeProject.descriptor)}</p>
+      {activeProject.descriptor ? <p className="project-descriptor" key={activeProject.id}>{formatDotSeparated(activeProject.descriptor)}</p> : null}
       <footer className="site-footer"><a href="https://www.linkedin.com/in/kiwi-guo/" target="_blank" rel="noreferrer">LinkedIn</a><span>/</span><a href="https://github.com/loshoc" target="_blank" rel="noreferrer">GitHub</a><span>/</span><a href="mailto:kiwiguo1231@gmail.com">Email</a></footer>
     </main>
   );
