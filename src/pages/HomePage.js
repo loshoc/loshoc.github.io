@@ -19,7 +19,7 @@ const projects = [
   { id: 'design-to-code', eyebrow: 'Design System · 2024–2026', title: 'Design-to-Code System', phrase: 'Built to ship', descriptor: 'Design Engineering', art: 'system', tint: 'system', start: '#252222', end: '#5a5555' },
   { id: 'launches', eyebrow: 'NPI · 2022–2026', title: 'Selected Launches', phrase: 'Product in practice', descriptor: 'Audio · Lighting', art: 'launches', tint: 'launches', start: '#728d3d', end: '#93b65e' },
   { id: 'tools', eyebrow: 'Indie Dev · 2024–now', title: 'Tools & Community', phrase: 'Made for makers', descriptor: 'Tools · Open source', art: 'tools', tint: 'tools', start: '#ff704f', end: '#d88ddd' },
-  { id: 'hk-flagship', eyebrow: 'Flagship NPI · 2026', title: 'Harman Kardon Liora', phrase: 'Refined light in motion', descriptor: 'UI/UX · Lighting', art: 'harman-kardon', tint: 'harman-kardon', start: '#eae2d2', end: '#d3a878' },
+  { id: 'hk-flagship', eyebrow: 'Flagship NPI · 2026', title: 'Harman Kardon Liora', phrase: 'Light as sculpture', descriptor: 'UI/UX · Lighting', art: 'harman-kardon', tint: 'harman-kardon', start: '#eae2d2', end: '#d3a878' },
 ];
 
 const getOffset = (index, activeIndex, length) => {
